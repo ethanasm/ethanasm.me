@@ -38,8 +38,8 @@
 
 #resume-item[
   - Core engineer on *Decision Intelligence*, Workday's new AI product line, through its GA launch
-  - Connected Adaptive Planning reports directly into the product, so users no longer export and re-upload files to analyze them
-  - Contributed to its Adaptive Planning read and write skills: hypercube data queries and write-backs to planning sheets
+  - Integrated Adaptive Planning: reading pre-built reports and hypercube data, and writing data back into planning sheets
+  - Built two-tier agent memory: per-user preferences learned from chat, and org-wide conventions set by admins
   - Owned performance testing and end-to-end tracing across system logs and LangSmith for multi-step agent runs
 ]
 
