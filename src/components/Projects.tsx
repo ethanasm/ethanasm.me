@@ -31,6 +31,15 @@ const projects: Project[] = [
     repoUrl: "https://github.com/ethanasm/showbook",
   },
   {
+    title: "Tiny Transit",
+    description:
+      "Live transit map of San Francisco's Market Street corridor: an isometric city map with every BART train, Muni train and bus moving in real time. Pick where you are and where you're going, and it shows the actual vehicle to board. Installable TypeScript canvas web app fed by a Cloudflare Worker whose Durable Object polls the 511.org and BART feeds; a native SwiftUI iPhone app with a Live Activity is in internal TestFlight.",
+    tech: ["TypeScript", "Cloudflare", "SwiftUI"],
+    url: "https://tiny-transit.ethanasm.me",
+    urlLabel: "tiny-transit.ethanasm.me",
+    repoUrl: "https://github.com/ethanasm/tiny-transit",
+  },
+  {
     title: "MCP Review",
     description:
       "AI-powered code review CLI for solo devs who push to main without PRs. Spawns 4 MCP tool servers over stdio (git diff, file context, convention scanner, related files) and lets the LLM drive its own context gathering. Reviews reference actual project patterns and lint configs, not generic advice.",
