@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy — Ethan Smith",
-  description: "Privacy information for ethanasm.me.",
+  description: "Privacy information for ethanasm.me, with links to the privacy policies of the apps it runs.",
 };
 
 export default function PrivacyPage() {
@@ -19,10 +19,44 @@ export default function PrivacyPage() {
 
         <h1 className="mt-10 text-4xl font-bold tracking-tight">Privacy</h1>
         <p className="mt-3 font-mono text-xs text-gray-600">
-          Last updated August 5, 2026
+          Last updated December 12, 2026
         </p>
 
         <div className="mt-10 space-y-8 leading-relaxed text-gray-400">
+          <section>
+            <h2 className="text-lg font-semibold text-white">Apps</h2>
+            <p className="mt-3">
+              This page covers this website. Showbook and Vacation Price Tracker
+              are separate apps, each with its own privacy policy describing what
+              it collects when you sign in and use it:
+            </p>
+            <ul className="mt-3 list-disc space-y-1 pl-5">
+              <li>
+                <a
+                  href="https://showbook.ethanasm.me/privacy"
+                  className="text-accent transition-opacity hover:opacity-80"
+                >
+                  Showbook privacy policy
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://vacation-price-tracker.ethanasm.me/privacy"
+                  className="text-accent transition-opacity hover:opacity-80"
+                >
+                  Vacation Price Tracker privacy policy
+                </a>
+              </li>
+            </ul>
+            <p className="mt-3">
+              Both apps use the same Google sign-in, shown as
+              &ldquo;ethanasm.me&rdquo; on Google&apos;s consent screen. Google
+              shares your name, email address and profile picture with the app
+              you are signing in to. The two apps keep separate accounts, and
+              signing in to one gives it no access to your data in the other.
+            </p>
+          </section>
+
           <section>
             <h2 className="text-lg font-semibold text-white">
               Cookie-free traffic analytics
