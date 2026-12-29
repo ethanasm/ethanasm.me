@@ -40,6 +40,15 @@ const projects: Project[] = [
     repoUrl: "https://github.com/ethanasm/tiny-transit",
   },
   {
+    title: "Pinpoints",
+    description:
+      "Free map for finding hotels by region and loyalty program: 35,000 hotels across Marriott Bonvoy, Hilton, Hyatt, IHG, Accor, Four Seasons, and Rosewood. Search a place, filter by chain or brand, and compare what's there. Static Preact and MapLibre site with no backend; a weekly GitHub Action merges open datasets and refuses to publish if a chain suddenly loses hotels.",
+    tech: ["TypeScript", "Preact", "MapLibre"],
+    url: "https://pinpoints.ethanasm.me",
+    urlLabel: "pinpoints.ethanasm.me",
+    repoUrl: "https://github.com/ethanasm/pinpoints",
+  },
+  {
     title: "MCP Review",
     description:
       "AI-powered code review CLI for solo devs who push to main without PRs. Spawns 4 MCP tool servers over stdio (git diff, file context, convention scanner, related files) and lets the LLM drive its own context gathering. Reviews reference actual project patterns and lint configs, not generic advice.",
