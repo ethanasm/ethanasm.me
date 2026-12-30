@@ -42,7 +42,7 @@ const projects: Project[] = [
   {
     title: "Pinpoints",
     description:
-      "Free map for finding hotels by region and loyalty program: 35,000 hotels across Marriott Bonvoy, Hilton, Hyatt, IHG, Accor, Four Seasons, and Rosewood. Search a place, filter by chain or brand, and compare what's there. Static Preact and MapLibre site with no backend; a weekly GitHub Action merges open datasets and refuses to publish if a chain suddenly loses hotels.",
+      "Free map for finding hotels by region and loyalty program: 35,000 hotels across Marriott Bonvoy, Hilton, Hyatt, IHG, Accor, Four Seasons, and Rosewood. Search a place, filter by chain or brand, and compare what's there. A Flights side shows which airlines fly nonstop where, based on open flight tracking. Static Preact and MapLibre site with no backend; weekly GitHub Actions rebuild the data from open datasets and refuse to publish if the new data looks wrong.",
     tech: ["TypeScript", "Preact", "MapLibre"],
     url: "https://pinpoints.ethanasm.me",
     urlLabel: "pinpoints.ethanasm.me",
