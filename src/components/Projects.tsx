@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 
 interface Project {
   title: string;
-  description: string;
+  /** One entry per paragraph. */
+  description: string[];
   tech: string[];
   url: string;
   urlLabel: string;
@@ -14,8 +15,10 @@ interface Project {
 const projects: Project[] = [
   {
     title: "Vacation Price Tracker",
-    description:
-      "Tracks flight and hotel prices for planned vacations with automated daily checks, historical trend charts, and threshold alerts. FastAPI backend with Temporal workflows and an LLM chat assistant that searches flights and hotels through MCP tools; Next.js web and Expo mobile clients; multi-provider flight search with automatic failover.",
+    description: [
+      "Tracks the flights and hotel for a trip as one total and tells you whether to buy or wait. Pick exact flights, see their price history, and get an alert when the trip drops below your budget. A chat assistant can set up trips and answer questions about your prices.",
+      "Next.js and Expo apps share a FastAPI backend on Postgres. Temporal workflows check prices every day and retry when a search fails. The assistant is an LLM that works through MCP tools, and every paid API call counts against a daily spending cap per user.",
+    ],
     tech: ["FastAPI", "Temporal", "MCP", "Next.js", "Expo"],
     url: "https://vacation-price-tracker.ethanasm.me",
     urlLabel: "vacation-price-tracker.ethanasm.me",
@@ -23,17 +26,21 @@ const projects: Project[] = [
   },
   {
     title: "Showbook",
-    description:
-      "Personal entertainment tracker for live shows — concerts, theatre, comedy, and festivals. Track your show history, discover upcoming events, and see your patterns.",
-    tech: ["Next.js", "Expo", "Drizzle", "tRPC"],
+    description: [
+      "A home for the concerts, plays, comedy and festivals you go to. It counts down to your next show, predicts the setlist and turns it into an Apple Music playlist. Afterward it keeps the real setlist, your photos and what you spent. Follow artists and venues to hear about new dates.",
+      "Next.js and Expo apps share one typed tRPC API on Postgres. Background jobs pull in events and setlists each night, and score the prediction model against setlists that were really played. An MCP server lets Claude answer questions about your shows.",
+    ],
+    tech: ["Next.js", "Expo", "tRPC", "Postgres", "MCP"],
     url: "https://showbook.ethanasm.me",
     urlLabel: "showbook.ethanasm.me",
     repoUrl: "https://github.com/ethanasm/showbook",
   },
   {
     title: "Tiny Transit",
-    description:
-      "Live transit map of San Francisco's Market Street corridor: an isometric city map with every BART train, Muni train and bus moving in real time. Pick where you are and where you're going, and it shows the actual vehicle to board. Installable TypeScript canvas web app fed by a Cloudflare Worker whose Durable Object polls the 511.org and BART feeds; a native SwiftUI iPhone app with a Live Activity is in internal TestFlight.",
+    description: [
+      "A live map of San Francisco with Muni, BART and Caltrain moving across it, plus regional buses. Tap a station to see what's coming, or enter a destination to compare rail trips and preview the walk.",
+      "One Cloudflare Durable Object polls the transit feeds for everyone, so more riders don't mean more requests to the agencies. The web map is TypeScript and Canvas. The iPhone app is native SwiftUI and SpriteKit, with your ride on the Lock Screen. Both use the same map, built from open terrain, street and building data.",
+    ],
     tech: ["TypeScript", "Cloudflare", "SwiftUI"],
     url: "https://tiny-transit.ethanasm.me",
     urlLabel: "tiny-transit.ethanasm.me",
@@ -41,41 +48,47 @@ const projects: Project[] = [
   },
   {
     title: "Pinpoints",
-    description:
-      "Free map for finding hotels by region and loyalty program: 35,000 hotels across Marriott Bonvoy, Hilton, Hyatt, IHG, Accor, Four Seasons, and Rosewood. Search a place, filter by chain or brand, and compare what's there. A Flights side shows which airlines fly nonstop where, based on open flight tracking, and a Trains side shows where long-distance trains go in over 20 countries. Static Preact and MapLibre site with no backend; weekly GitHub Actions rebuild the data from public datasets and refuse to publish if the new data looks wrong.",
-    tech: ["TypeScript", "Preact", "MapLibre"],
+    description: [
+      "Three travel maps in one. Find about 35,000 hotels by place and loyalty program, see which airlines fly a route nonstop, and see where long-distance trains go in over 20 countries.",
+      "The work happens before you open it. Weekly GitHub Actions jobs turn open hotel data, flight tracking and railway timetables into small files, and keep the last good version if new data looks wrong. A Preact and MapLibre site reads those files, and an Expo iPhone app carries its own copy so it works offline.",
+    ],
+    tech: ["TypeScript", "Preact", "MapLibre", "Expo"],
     url: "https://pinpoints.ethanasm.me",
     urlLabel: "pinpoints.ethanasm.me",
     repoUrl: "https://github.com/ethanasm/pinpoints",
   },
   {
     title: "MCP Review",
-    description:
+    description: [
       "AI-powered code review CLI for solo devs who push to main without PRs. Spawns 4 MCP tool servers over stdio (git diff, file context, convention scanner, related files) and lets the LLM drive its own context gathering. Reviews reference actual project patterns and lint configs, not generic advice.",
+    ],
     tech: ["MCP", "TypeScript", "CLI"],
     url: "https://github.com/ethanasm/mcp-review",
     urlLabel: "github.com/ethanasm/mcp-review",
   },
   {
     title: "MCP Budget Governor",
-    description:
+    description: [
       "Cost-denominated limits for MCP servers: per-user quotas, per-tool limits, and a global spend circuit breaker. Python and TypeScript packages share one atomic Redis contract, so services in both runtimes enforce the same budget.",
+    ],
     tech: ["MCP", "Python", "TypeScript", "Redis"],
     url: "https://github.com/ethanasm/mcp-budget-governor",
     urlLabel: "github.com/ethanasm/mcp-budget-governor",
   },
   {
     title: "MCP Queue Doctor",
-    description:
+    description: [
       "MCP server that diagnoses pg-boss and graphile-worker queues. It turns retry storms, stuck jobs, missed schedules, and expiry overruns into evidence-backed findings with the safest recovery steps.",
+    ],
     tech: ["MCP", "TypeScript", "Postgres"],
     url: "https://github.com/ethanasm/mcp-queue-doctor",
     urlLabel: "github.com/ethanasm/mcp-queue-doctor",
   },
   {
     title: "Provider Router",
-    description:
-      "Routes one capability across interchangeable providers with ordered failover, normalized results, and explicit handling for degraded responses. Zero-dependency packages on PyPI and npm share one set of behavioral test vectors, so the two runtimes cannot drift apart. In use for flight-provider failover and venue geocoding.",
+    description: [
+      "Routes one capability across interchangeable providers with ordered failover, normalized results, and explicit handling for degraded responses. Zero-dependency packages on PyPI and npm share one set of behavioral test vectors, so the two runtimes cannot drift apart. In use for venue geocoding.",
+    ],
     tech: ["Python", "TypeScript", "Routing"],
     url: "https://github.com/ethanasm/provider-router",
     urlLabel: "github.com/ethanasm/provider-router",
@@ -133,9 +146,11 @@ export default function Projects() {
 
                   <h3 className="text-white font-bold group-hover:text-accent transition-colors duration-300">{project.title}</h3>
 
-                  <p className="text-sm text-gray-500 mt-2 leading-relaxed">
-                    {project.description}
-                  </p>
+                  {project.description.map((paragraph) => (
+                    <p key={paragraph} className="text-sm text-gray-500 mt-2 leading-relaxed">
+                      {paragraph}
+                    </p>
+                  ))}
 
                   <div className="flex gap-2 mt-4">
                     {project.tech.map((t, j) => (
