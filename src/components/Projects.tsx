@@ -17,9 +17,9 @@ const projects: Project[] = [
     title: "Vacation Price Tracker",
     description: [
       "Tracks the flights and hotel for a trip as one total and tells you whether to buy or wait. Pick exact flights, see their price history, and get an alert when the trip drops below your budget. A chat assistant can set up trips and answer questions about your prices.",
-      "Next.js and Expo apps share a FastAPI backend on Postgres. Temporal workflows check prices every day and retry when a search fails. The assistant is an LLM that works through MCP tools, and every paid API call counts against a daily spending cap per user.",
+      "Next.js and Expo apps share a FastAPI backend on Postgres. Temporal workflows check prices every day and retry when a search fails. The assistant is an LLM that calls the app's own tools, and every paid API call counts against a daily spending cap per user.",
     ],
-    tech: ["FastAPI", "Temporal", "MCP", "Next.js", "Expo"],
+    tech: ["FastAPI", "Temporal", "LLM", "Next.js", "Expo"],
     url: "https://vacation-price-tracker.ethanasm.me",
     urlLabel: "vacation-price-tracker.ethanasm.me",
     repoUrl: "https://github.com/ethanasm/vacation-price-tracker",
