@@ -49,7 +49,7 @@ const projects: Project[] = [
   {
     title: "Pinpoints",
     description: [
-      "Three travel maps in one. Find about 35,000 hotels by place and loyalty program, see which airlines fly a route nonstop, and see where long-distance trains go in over 20 countries.",
+      "Three travel maps in one. Find about 35,000 hotels by place and loyalty program, see which airlines fly a route nonstop, and see where long-distance trains go in over 20 countries. It isn't open to the public yet.",
       "The work happens before you open it. Weekly GitHub Actions jobs turn open hotel data, flight tracking and railway timetables into small files, and keep the last good version if new data looks wrong. A Preact and MapLibre site reads those files, and an Expo iPhone app carries its own copy so it works offline.",
     ],
     tech: ["TypeScript", "Preact", "MapLibre", "Expo"],
