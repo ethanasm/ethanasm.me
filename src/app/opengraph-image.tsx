@@ -54,12 +54,48 @@ export default function OpengraphImage() {
         </div>
         <div
           style={{
-            color: "#71717a",
-            fontSize: 26,
+            display: "flex",
+            alignItems: "center",
+            gap: "16px",
             marginTop: 48,
           }}
         >
-          ethanasm.me
+          <div
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: 11,
+              backgroundColor: "#11131a",
+              border: "1.5px solid rgba(255,255,255,0.16)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <path d="M11.5 6.5 H28.5 L25.8 11 H8.8 Z" fill="#f5f7fa" />
+              <path
+                d="M8.8 13.75 H23.5 L20.8 18.25 H6.1 Z"
+                fill="#f5f7fa"
+                fillOpacity={0.74}
+              />
+              <path
+                d="M6.1 21 H25.5 L22.8 25.5 H3.4 Z"
+                fill="#f5f7fa"
+                fillOpacity={0.52}
+              />
+            </svg>
+          </div>
+          <div
+            style={{
+              color: "#a1a8b5",
+              fontSize: 28,
+              fontWeight: 600,
+              letterSpacing: "-0.02em",
+            }}
+          >
+            ethanasm.me
+          </div>
         </div>
       </div>
     ),
