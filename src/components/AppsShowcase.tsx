@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Magnetic from "./Magnetic";
-import { FEATURED_APPS, type AppShot } from "@/data/site";
+import { FEATURED_APPS } from "@/data/site";
 
 const easeExpo = [0.16, 1, 0.3, 1] as const;
 
@@ -17,9 +17,6 @@ export default function AppsShowcase() {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, mx: 50, my: 50, hovering: false });
   const dragStartX = useRef<number | null>(null);
   const centerCardRef = useRef<HTMLDivElement>(null);
-
-  const shotSrc = (shot: AppShot) =>
-    prefersReducedMotion && shot.stillSrc ? shot.stillSrc : shot.src;
 
   const activeApp = FEATURED_APPS[activeIdx];
   const activeShotIdx = shotByApp[activeApp.id] ?? 0;
@@ -247,13 +244,28 @@ export default function AppsShowcase() {
               {/* Screenshot Container */}
               <div className="relative w-full aspect-[16/10] bg-[#06070a] overflow-hidden">
                 <Image
-                  src={shotSrc(shot)}
+                  src={shot.stillSrc ?? shot.src}
                   alt={`${app.name}: ${shot.label}`}
                   fill
                   sizes="(max-width: 768px) 88vw, 740px"
                   className="object-cover object-top"
-                  priority={i === 0}
+                  loading="eager"
+                  priority
                 />
+                {isCenter && !lightboxOpen && !prefersReducedMotion && shot.stillSrc && (
+                  <Image
+                    key={`${app.id}-${shot.src}`}
+                    src={shot.src}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    unoptimized
+                    sizes="(max-width: 768px) 88vw, 740px"
+                    className="object-cover object-top"
+                    loading="eager"
+                    priority
+                  />
+                )}
                 {isCenter && (
                   <button
                     type="button"
@@ -491,12 +503,28 @@ export default function AppsShowcase() {
               <div className="bg-[#050608] p-3 sm:p-5 flex items-center justify-center">
                 <div className="relative w-full aspect-[16/10] max-h-[74vh]">
                   <Image
-                    src={shotSrc(activeShot)}
+                    src={activeShot.stillSrc ?? activeShot.src}
                     alt={`${activeApp.name}: ${activeShot.label}`}
                     fill
                     sizes="95vw"
                     className="object-contain rounded-xl"
+                    loading="eager"
+                    priority
                   />
+                  {!prefersReducedMotion && activeShot.stillSrc && (
+                    <Image
+                      key={`lightbox-${activeApp.id}-${activeShot.src}`}
+                      src={activeShot.src}
+                      alt=""
+                      aria-hidden="true"
+                      fill
+                      unoptimized
+                      sizes="95vw"
+                      className="object-contain rounded-xl"
+                      loading="eager"
+                      priority
+                    />
+                  )}
                 </div>
               </div>
             </motion.div>
