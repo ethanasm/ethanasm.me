@@ -1,5 +1,6 @@
 export interface AppShot {
   src: string;
+  stillSrc?: string;
   label: string;
   caption: string;
 }
@@ -113,9 +114,10 @@ export const FEATURED_APPS: FeaturedApp[] = [
     tech: ["FastAPI", "Temporal", "LLM", "Next.js", "Expo"],
     shots: [
       {
-        src: "/images/apps/vpt-landing.webp",
+        src: "/images/apps/vpt-landing.gif",
+        stillSrc: "/images/apps/vpt-landing.webp",
         label: "Departures Board",
-        caption: "Split-flap departures board hero tracking combined flight and hotel prices",
+        caption: "Animated split-flap departures board cycling price drops until the Buy Now verdict",
       },
       {
         src: "/images/apps/vpt-detail.webp",
@@ -153,9 +155,10 @@ export const FEATURED_APPS: FeaturedApp[] = [
     tech: ["Next.js", "Expo", "tRPC", "Postgres", "MCP"],
     shots: [
       {
-        src: "/images/apps/showbook-landing.webp",
+        src: "/images/apps/showbook-landing.gif",
+        stillSrc: "/images/apps/showbook-landing.webp",
         label: "Front Page",
-        caption: "Your life in shows: fanned tickets across concerts, theatre, comedy, and festivals",
+        caption: "Animated fanned tickets springing into view with setlist preview and countdown stamp",
       },
       {
         src: "/images/apps/showbook-home.webp",
@@ -198,9 +201,10 @@ export const FEATURED_APPS: FeaturedApp[] = [
     tech: ["TypeScript", "Cloudflare", "SwiftUI", "SpriteKit"],
     shots: [
       {
-        src: "/images/apps/tiny-transit-landing.webp",
+        src: "/images/apps/tiny-transit-landing.gif",
+        stillSrc: "/images/apps/tiny-transit-landing.webp",
         label: "Light Trails",
-        caption: "Live moving light trails of every San Francisco train and bus across the city",
+        caption: "Live moving light trails of every San Francisco train and bus streaming across the city",
       },
       {
         src: "/images/apps/tiny-transit-market.webp",
@@ -243,9 +247,10 @@ export const FEATURED_APPS: FeaturedApp[] = [
     tech: ["TypeScript", "Preact", "MapLibre", "Expo"],
     shots: [
       {
-        src: "/images/apps/pinpoints-start.webp",
+        src: "/images/apps/pinpoints-start.gif",
+        stillSrc: "/images/apps/pinpoints-start.webp",
         label: "Night Globe",
-        caption: "43,000 hotels from ten loyalty programs illuminated across the 3D night globe",
+        caption: "Spinning 3D night globe illuminating 43,000 hotels across ten loyalty programs",
       },
       {
         src: "/images/apps/pinpoints-flights.webp",

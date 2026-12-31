@@ -1,14 +1,15 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Magnetic from "./Magnetic";
-import { FEATURED_APPS } from "@/data/site";
+import { FEATURED_APPS, type AppShot } from "@/data/site";
 
 const easeExpo = [0.16, 1, 0.3, 1] as const;
 
 export default function AppsShowcase() {
+  const prefersReducedMotion = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState(0);
   const [shotByApp, setShotByApp] = useState<Record<string, number>>({});
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -16,6 +17,9 @@ export default function AppsShowcase() {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, mx: 50, my: 50, hovering: false });
   const dragStartX = useRef<number | null>(null);
   const centerCardRef = useRef<HTMLDivElement>(null);
+
+  const shotSrc = (shot: AppShot) =>
+    prefersReducedMotion && shot.stillSrc ? shot.stillSrc : shot.src;
 
   const activeApp = FEATURED_APPS[activeIdx];
   const activeShotIdx = shotByApp[activeApp.id] ?? 0;
@@ -243,7 +247,7 @@ export default function AppsShowcase() {
               {/* Screenshot Container */}
               <div className="relative w-full aspect-[16/10] bg-[#06070a] overflow-hidden">
                 <Image
-                  src={shot.src}
+                  src={shotSrc(shot)}
                   alt={`${app.name}: ${shot.label}`}
                   fill
                   sizes="(max-width: 768px) 88vw, 740px"
@@ -487,7 +491,7 @@ export default function AppsShowcase() {
               <div className="bg-[#050608] p-3 sm:p-5 flex items-center justify-center">
                 <div className="relative w-full aspect-[16/10] max-h-[74vh]">
                   <Image
-                    src={activeShot.src}
+                    src={shotSrc(activeShot)}
                     alt={`${activeApp.name}: ${activeShot.label}`}
                     fill
                     sizes="95vw"
