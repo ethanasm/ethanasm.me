@@ -40,18 +40,34 @@ export default function AppsShowcase() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && lightboxOpen) {
-        setLightboxOpen(false);
+      if (lightboxOpen) {
+        if (e.key === "Escape") {
+          setLightboxOpen(false);
+          return;
+        }
+        if (e.key === "ArrowRight") {
+          setShotByApp((prev) => ({
+            ...prev,
+            [activeApp.id]:
+              ((prev[activeApp.id] ?? 0) + 1) % activeApp.shots.length,
+          }));
+        }
+        if (e.key === "ArrowLeft") {
+          setShotByApp((prev) => ({
+            ...prev,
+            [activeApp.id]:
+              ((prev[activeApp.id] ?? 0) - 1 + activeApp.shots.length) %
+              activeApp.shots.length,
+          }));
+        }
         return;
       }
-      if (!lightboxOpen) {
-        if (e.key === "ArrowRight") stepApp(1);
-        if (e.key === "ArrowLeft") stepApp(-1);
-      }
+      if (e.key === "ArrowRight") stepApp(1);
+      if (e.key === "ArrowLeft") stepApp(-1);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxOpen, stepApp]);
+  }, [lightboxOpen, stepApp, activeApp]);
 
   const spreadX =
     viewportWidth < 640 ? 150 : viewportWidth < 1024 ? 255 : 345;
@@ -135,7 +151,7 @@ export default function AppsShowcase() {
 
       {/* 3D Perspective Cover-Flow Viewport */}
       <div
-        className="coverflow-viewport relative z-10 w-full max-w-[1440px] mx-auto h-[265px] sm:h-[385px] lg:h-[500px]"
+        className="coverflow-viewport relative z-10 w-full max-w-[1440px] mx-auto h-[285px] sm:h-[465px] lg:h-[560px]"
         onPointerDown={(e) => {
           if ((e.target as HTMLElement).closest("button")) return;
           dragStartX.current = e.clientX;
@@ -185,7 +201,7 @@ export default function AppsShowcase() {
               }}
               onMouseMove={isCenter ? handleCardMouseMove : undefined}
               onMouseLeave={isCenter ? handleCardMouseLeave : undefined}
-              className={`cf-card w-[min(740px,88vw)] sm:w-[min(640px,80vw)] lg:w-[min(740px,76vw)] aspect-[16/10] rounded-2xl sm:rounded-[18px] overflow-hidden bg-[#0d1016] border border-white/[0.14] ${
+              className={`cf-card w-[min(740px,88vw)] sm:w-[min(640px,80vw)] lg:w-[min(740px,76vw)] rounded-2xl sm:rounded-[18px] overflow-hidden bg-[#0d1016] border border-white/[0.14] ${
                 isCenter ? "is-center cursor-default" : "cursor-pointer"
               }`}
               style={{
@@ -225,7 +241,7 @@ export default function AppsShowcase() {
               </div>
 
               {/* Screenshot Container */}
-              <div className="relative w-full h-[calc(100%-36px)] sm:h-[calc(100%-40px)] bg-[#06070a] overflow-hidden">
+              <div className="relative w-full aspect-[16/10] bg-[#06070a] overflow-hidden">
                 <Image
                   src={shot.src}
                   alt={`${app.name}: ${shot.label}`}
@@ -443,7 +459,7 @@ export default function AppsShowcase() {
                     {activeShot.caption} · {activeApp.domain}
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                   {activeApp.shots.map((s, si) => (
                     <button
                       key={s.label}
