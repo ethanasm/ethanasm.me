@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Magnetic from "./Magnetic";
+import BrandMark from "./BrandMark";
 import { SITE_LINKS } from "@/data/site";
 
 const navLinks = [
@@ -34,7 +35,7 @@ export default function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5 group">
-          <span className="w-2 h-2 rounded-full bg-white transition-transform duration-200 group-hover:scale-125" />
+          <BrandMark className="w-[22px] h-[22px] text-white shrink-0" />
           <span className="text-sm font-semibold tracking-tight text-white">
             ethanasm.me
           </span>

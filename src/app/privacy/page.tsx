@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BrandMark from "@/components/BrandMark";
 
 export const metadata: Metadata = {
   title: "Privacy · Ethan Smith",
@@ -13,9 +14,11 @@ export default function PrivacyPage() {
       <article className="mx-auto max-w-2xl">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+          className="group inline-flex items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
         >
-          ← ethanasm.me
+          <span aria-hidden="true">←</span>
+          <BrandMark className="w-[18px] h-[18px] text-white" />
+          <span>ethanasm.me</span>
         </Link>
 
         <h1 className="mt-10 text-4xl font-bold tracking-tight text-white">
