@@ -453,6 +453,111 @@ body {
   animation: nodePulse 2.4s ease-in-out infinite;
 }
 
+@keyframes waterFall {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+@keyframes waterShimmer {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateX(0px);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(1.5px);
+  }
+}
+
+@keyframes sunRaysPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scaleY(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.04);
+  }
+}
+
+.timber-wheel {
+  transform-box: view-box;
+  transform-origin: 66px 80px;
+  animation: spinVinyl 7.5s linear infinite;
+}
+
+.timber-windmill {
+  transform-box: view-box;
+  transform-origin: 35px 36px;
+  animation: spinVinyl 11s linear infinite;
+}
+
+.timber-cascade {
+  animation: waterFall 1.35s linear infinite;
+}
+
+.timber-cascade-fast {
+  animation-duration: 1.05s;
+}
+
+.timber-ripple {
+  animation: waterShimmer 2.6s ease-in-out infinite;
+}
+
+.timber-ripple-delayed {
+  animation-delay: 0.9s;
+}
+
+.timber-window {
+  animation: nodePulse 3.4s ease-in-out infinite;
+}
+
+.lately-card:hover .timber-wheel {
+  animation-duration: 2.8s;
+}
+
+.lately-card:hover .timber-windmill {
+  animation-duration: 4.2s;
+}
+
+.lately-card:hover .timber-cascade {
+  animation-duration: 0.65s;
+}
+
+.lately-card:hover .timber-cascade-fast {
+  animation-duration: 0.5s;
+}
+
+.sunrise-rays {
+  transform-box: view-box;
+  transform-origin: 28px 41.5px;
+  animation: sunRaysPulse 3.2s ease-in-out infinite;
+  transition: filter 380ms ease;
+}
+
+.lately-card:hover .sunrise-rays {
+  animation-duration: 1.8s;
+  filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.55));
+}
+
+.sunrise-spark {
+  animation: nodePulse 2.1s ease-in-out infinite;
+}
+
+.lately-tablist {
+  scrollbar-width: none;
+}
+
+.lately-tablist::-webkit-scrollbar {
+  display: none;
+}
+
 /* Bold contact sweep underline */
 .contact-mega {
   position: relative;

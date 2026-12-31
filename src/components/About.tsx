@@ -161,6 +161,262 @@ function PlayingGraphic({ kind }: { kind: PlayingGraphicKind }) {
     );
   }
 
+  if (kind === "timberborn") {
+    return (
+      <svg
+        viewBox="0 0 132 112"
+        className="w-36 h-[112px]"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient
+            id="timberSky"
+            x1="66"
+            y1="6"
+            x2="66"
+            y2="106"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#062920" stopOpacity="0.72" />
+            <stop offset="58%" stopColor="#0c2838" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#09111a" stopOpacity="0.14" />
+          </linearGradient>
+          <linearGradient
+            id="timberWater"
+            x1="66"
+            y1="60"
+            x2="66"
+            y2="106"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0.82" />
+            <stop offset="38%" stopColor="#0ea5e9" stopOpacity="0.72" />
+            <stop offset="100%" stopColor="#0369a1" stopOpacity="0.4" />
+          </linearGradient>
+          <clipPath id="timberClip">
+            <rect x="6.5" y="6.5" width="119" height="99" rx="13.5" />
+          </clipPath>
+        </defs>
+        <rect
+          x="6"
+          y="6"
+          width="120"
+          height="100"
+          rx="14"
+          fill="url(#timberSky)"
+          stroke="rgba(52,211,153,0.24)"
+          strokeWidth="1"
+        />
+        <g clipPath="url(#timberClip)">
+          {/* Distant pine ridges */}
+          <path
+            d="M6 58 Q 26 42, 48 54 T 94 46 Q 112 40, 126 52 L126 106 L6 106 Z"
+            fill="rgba(6, 78, 59, 0.34)"
+          />
+
+          {/* Upper reservoir behind dam */}
+          <rect x="44" y="56" width="44" height="9" fill="rgba(56, 189, 248, 0.44)" />
+          <line
+            x1="50"
+            y1="59"
+            x2="62"
+            y2="59"
+            stroke="rgba(186,230,253,0.55)"
+            strokeWidth="1"
+            strokeLinecap="round"
+          />
+          <line
+            x1="70"
+            y1="60.5"
+            x2="80"
+            y2="60.5"
+            stroke="rgba(186,230,253,0.4)"
+            strokeWidth="1"
+            strokeLinecap="round"
+          />
+
+          {/* Left terraced riverbank */}
+          <path
+            d="M6 62 L44 62 L48 76 L38 106 L6 106 Z"
+            fill="#0d261f"
+            stroke="rgba(52,211,153,0.26)"
+            strokeWidth="1"
+          />
+          <path d="M6 62 L44 62 L46 66 L6 66 Z" fill="rgba(16, 185, 129, 0.34)" />
+
+          {/* Right terraced riverbank */}
+          <path
+            d="M88 62 L126 62 L126 106 L94 106 L84 76 Z"
+            fill="#0d261f"
+            stroke="rgba(52,211,153,0.26)"
+            strokeWidth="1"
+          />
+          <path d="M88 62 L126 62 L126 66 L86 66 Z" fill="rgba(16, 185, 129, 0.34)" />
+
+          {/* Left forest pines */}
+          <path
+            d="M16 42 L22 54 L19 54 L23 62 L9 62 L13 54 L10 54 Z"
+            fill="#059669"
+            opacity="0.88"
+          />
+          <path
+            d="M24 48 L28.5 57 L26.5 57 L29.5 62 L18.5 62 L21.5 57 L19.5 57 Z"
+            fill="#10b981"
+            opacity="0.85"
+          />
+
+          {/* Folktails wooden windmill on left bank */}
+          <path
+            d="M31.5 62 L33.2 38 L36.8 38 L38.5 62 Z"
+            fill="#92400e"
+            stroke="#d97706"
+            strokeWidth="0.9"
+            strokeLinejoin="round"
+          />
+          <rect x="34" y="48" width="2" height="3" rx="0.5" fill="#fde68a" />
+          <g className="timber-windmill">
+            <line x1="35" y1="23.5" x2="35" y2="48.5" stroke="#f59e0b" strokeWidth="1.2" strokeLinecap="round" />
+            <line x1="22.5" y1="36" x2="47.5" y2="36" stroke="#f59e0b" strokeWidth="1.2" strokeLinecap="round" />
+            <rect x="35.6" y="24.5" width="3.4" height="8.5" rx="0.6" fill="rgba(253,224,71,0.34)" stroke="#fbbf24" strokeWidth="0.7" />
+            <rect x="31" y="39" width="3.4" height="8.5" rx="0.6" fill="rgba(253,224,71,0.34)" stroke="#fbbf24" strokeWidth="0.7" />
+            <rect x="38" y="36.6" width="8.5" height="3.4" rx="0.6" fill="rgba(253,224,71,0.34)" stroke="#fbbf24" strokeWidth="0.7" />
+            <rect x="23.5" y="32" width="8.5" height="3.4" rx="0.6" fill="rgba(253,224,71,0.34)" stroke="#fbbf24" strokeWidth="0.7" />
+            <circle cx="35" cy="36" r="1.8" fill="#fef3c7" stroke="#92400e" strokeWidth="0.8" />
+          </g>
+
+          {/* Vertical lumberpunk beaver lodge on right bank */}
+          <rect
+            x="93"
+            y="48"
+            width="23"
+            height="14"
+            rx="1.5"
+            fill="#78350f"
+            stroke="#d97706"
+            strokeWidth="1"
+          />
+          <line x1="94" y1="53" x2="115" y2="53" stroke="rgba(251,191,36,0.22)" strokeWidth="0.8" />
+          <line x1="94" y1="58" x2="115" y2="58" stroke="rgba(251,191,36,0.22)" strokeWidth="0.8" />
+          <rect x="97" y="51" width="3.2" height="3.6" rx="0.6" fill="#fde68a" />
+          <rect x="103.5" y="51" width="3.2" height="3.6" rx="0.6" fill="#fbbf24" />
+          <rect
+            x="98"
+            y="35"
+            width="15"
+            height="13"
+            rx="1.2"
+            fill="#92400e"
+            stroke="#f59e0b"
+            strokeWidth="1"
+          />
+          <path
+            d="M95.5 36 L105.5 28.5 L115.5 36 Z"
+            fill="#b45309"
+            stroke="#fbbf24"
+            strokeWidth="1"
+            strokeLinejoin="round"
+          />
+          <rect x="103.5" y="39" width="3.5" height="3.8" rx="0.6" fill="#fef08a" className="timber-window" />
+          <path
+            d="M119 45 L124 55 L121.5 55 L125 62 L113 62 L116.5 55 L114 55 Z"
+            fill="#059669"
+            opacity="0.9"
+          />
+
+          {/* Wooden dam wings & top bridge */}
+          <rect x="42" y="60" width="16" height="12" rx="1" fill="#78350f" stroke="#d97706" strokeWidth="1" />
+          <line x1="43" y1="64" x2="57" y2="64" stroke="rgba(251,191,36,0.25)" strokeWidth="0.8" />
+          <line x1="43" y1="68" x2="57" y2="68" stroke="rgba(251,191,36,0.25)" strokeWidth="0.8" />
+          <rect x="74" y="60" width="16" height="12" rx="1" fill="#78350f" stroke="#d97706" strokeWidth="1" />
+          <line x1="75" y1="64" x2="89" y2="64" stroke="rgba(251,191,36,0.25)" strokeWidth="0.8" />
+          <line x1="75" y1="68" x2="89" y2="68" stroke="rgba(251,191,36,0.25)" strokeWidth="0.8" />
+          <rect x="41" y="58.5" width="50" height="3" rx="1" fill="#b45309" stroke="#f59e0b" strokeWidth="0.8" />
+
+          {/* Rushing river & spillway cascade */}
+          <path
+            d="M58 61.5 L74 61.5 L84 76 L94 106 L38 106 L48 76 Z"
+            fill="url(#timberWater)"
+          />
+          <line
+            x1="61.5"
+            y1="62"
+            x2="60.5"
+            y2="78"
+            stroke="rgba(224,242,254,0.78)"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeDasharray="3.5 3.5"
+            className="timber-cascade"
+          />
+          <line
+            x1="66"
+            y1="62"
+            x2="66"
+            y2="80"
+            stroke="rgba(224,242,254,0.88)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeDasharray="4 3"
+            className="timber-cascade timber-cascade-fast"
+          />
+          <line
+            x1="70.5"
+            y1="62"
+            x2="71.5"
+            y2="78"
+            stroke="rgba(224,242,254,0.78)"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeDasharray="3.5 3.5"
+            className="timber-cascade"
+          />
+
+          {/* Spinning lumberpunk wooden waterwheel */}
+          <circle cx="66" cy="80" r="15" fill="rgba(7, 15, 22, 0.34)" />
+          <g className="timber-wheel">
+            <line x1="66" y1="63" x2="66" y2="97" stroke="#fbbf24" strokeWidth="2.1" strokeLinecap="round" />
+            <line x1="49" y1="80" x2="83" y2="80" stroke="#fbbf24" strokeWidth="2.1" strokeLinecap="round" />
+            <line x1="54" y1="68" x2="78" y2="92" stroke="#fbbf24" strokeWidth="2.1" strokeLinecap="round" />
+            <line x1="78" y1="68" x2="54" y2="92" stroke="#fbbf24" strokeWidth="2.1" strokeLinecap="round" />
+            <circle cx="66" cy="80" r="13.2" stroke="#d97706" strokeWidth="2.3" />
+            <circle cx="66" cy="80" r="7.4" stroke="rgba(253,224,71,0.55)" strokeWidth="1.1" />
+            <circle cx="66" cy="80" r="3.4" fill="#fde68a" stroke="#78350f" strokeWidth="1.2" />
+          </g>
+
+          {/* Animated river foam & ripples at wheel base */}
+          <path
+            d="M51 94 Q 58.5 90.5, 66 93.5 T 81 94"
+            stroke="#e0f2fe"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            className="timber-ripple"
+          />
+          <line
+            x1="46"
+            y1="99"
+            x2="64"
+            y2="99"
+            stroke="rgba(186,230,253,0.62)"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            className="timber-ripple timber-ripple-delayed"
+          />
+          <line
+            x1="70"
+            y1="101.5"
+            x2="86"
+            y2="101.5"
+            stroke="rgba(125,211,252,0.55)"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            className="timber-ripple"
+          />
+        </g>
+      </svg>
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 128 112"
@@ -281,6 +537,127 @@ function ReadingGraphic({ kind }: { kind: ReadingGraphicKind }) {
     );
   }
 
+  if (kind === "sunrise_reaping") {
+    return (
+      <div
+        className="book-cover flex flex-col items-center justify-center"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(255,255,255,0.14) 0 3px, rgba(0,0,0,0.45) 3px 9px, transparent 9px), linear-gradient(155deg, #321552 0%, #1b0a30 60%, #10061d 100%)",
+          border: "1px solid rgba(192, 132, 252, 0.34)",
+        }}
+      >
+        <div
+          className="book-ribbon"
+          style={{ background: "linear-gradient(180deg, #fde047, #ca8a04)" }}
+        />
+        <svg viewBox="0 0 56 56" className="w-14 h-14 ml-1.5" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient
+              id="sotrGold"
+              x1="28"
+              y1="10"
+              x2="28"
+              y2="46"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#fef08a" />
+              <stop offset="52%" stopColor="#facc15" />
+              <stop offset="100%" stopColor="#b45309" />
+            </linearGradient>
+            <linearGradient
+              id="sotrSun"
+              x1="28"
+              y1="22"
+              x2="28"
+              y2="42"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#fef9c3" />
+              <stop offset="55%" stopColor="#fbbf24" />
+              <stop offset="100%" stopColor="#d97706" />
+            </linearGradient>
+          </defs>
+          {/* Segmented Quarter Quell arena ring */}
+          <circle
+            cx="28"
+            cy="28"
+            r="22.5"
+            stroke="rgba(192,132,252,0.26)"
+            strokeWidth="2.6"
+            strokeDasharray="12.5 5.2"
+          />
+          {/* Rising golden sunrise spikes */}
+          <g className="sunrise-rays">
+            <polygon points="28,23.5 29.7,41.5 26.3,41.5" fill="url(#sotrSun)" />
+            <polygon points="23.4,26.5 26.1,41.5 23.6,41.2" fill="url(#sotrSun)" opacity="0.92" />
+            <polygon points="32.6,26.5 32.4,41.2 29.9,41.5" fill="url(#sotrSun)" opacity="0.92" />
+            <polygon points="19.4,30.5 23.4,41.0 21.1,40.4" fill="url(#sotrSun)" opacity="0.82" />
+            <polygon points="36.6,30.5 34.9,40.4 32.6,41.0" fill="url(#sotrSun)" opacity="0.82" />
+            <polygon points="16.4,34.5 20.8,40.0 18.8,38.9" fill="url(#sotrSun)" opacity="0.68" />
+            <polygon points="39.6,34.5 37.2,38.9 35.2,40.0" fill="url(#sotrSun)" opacity="0.68" />
+          </g>
+          {/* Intertwined snake & songbird crescent */}
+          <path
+            d="M14.5 24 C 10.5 33, 15.5 43.5, 28 43.5 C 40.5 43.5, 45.5 33, 41.5 24"
+            stroke="url(#sotrGold)"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          {/* Serpent neck & open jaw (left) */}
+          <path
+            d="M14.5 24 C 16.8 20.5, 19.5 18.5, 18.5 15 C 18 13.2, 20.2 12.2, 22.8 12.8"
+            stroke="url(#sotrGold)"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M21.2 12.6 L25.6 12.4 L23.5 14.3"
+            stroke="#fef08a"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M21.5 14.5 L25.2 15.6"
+            stroke="#facc15"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+          />
+          {/* Songbird chest, crest & open beak (right) */}
+          <path
+            d="M41.5 24 C 42.5 20.5, 39.2 18.5, 36.8 17.2 C 35 16.2, 34.5 14.2, 36 12.8"
+            stroke="url(#sotrGold)"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+          <path
+            d="M37.5 19.5 C 41.2 21.5, 42.8 26.2, 41.2 31"
+            stroke="#fde047"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            opacity="0.85"
+          />
+          <path d="M34.5 13.2 Q 37.5 11.4, 41.6 11.4 L37.6 14.2 Z" fill="#facc15" />
+          <path
+            d="M34.8 13.0 L29.6 12.4"
+            stroke="#fef08a"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+          />
+          <path
+            d="M34.8 14.4 L30.2 15.4"
+            stroke="#facc15"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+          />
+          {/* Flint striker spark */}
+          <circle cx="27.6" cy="13.8" r="1.3" fill="#fef08a" className="sunrise-spark" />
+        </svg>
+      </div>
+    );
+  }
+
   return (
     <div
       className="book-cover flex flex-col items-center justify-center"
@@ -334,14 +711,14 @@ export default function About() {
           transition={{ duration: 0.7, ease: easeExpo }}
           className="rounded-3xl bg-white/[0.026] border border-white/[0.08] p-6 sm:p-9 flex flex-col md:flex-row gap-7 md:gap-10 items-start md:items-center"
         >
-          <div className="w-36 sm:w-44 md:w-48 shrink-0">
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/[0.14] shadow-2xl bg-[#101217]">
+          <div className="w-40 h-40 sm:w-44 sm:h-44 md:w-48 md:h-48 shrink-0">
+            <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/[0.14] shadow-2xl bg-[#101217]">
               <Image
                 src="/images/profile.jpg"
                 alt="Ethan Smith"
                 fill
-                sizes="(max-width: 768px) 176px, 192px"
-                className="object-cover object-top hover:scale-[1.03] transition-transform duration-500"
+                sizes="(max-width: 640px) 160px, (max-width: 768px) 176px, 192px"
+                className="object-cover object-center hover:scale-[1.03] transition-transform duration-500"
               />
             </div>
           </div>
@@ -429,7 +806,7 @@ export default function About() {
               <div
                 role="tablist"
                 aria-label="Lately seasons"
-                className="inline-flex items-center p-1 rounded-full bg-white/[0.045] border border-white/[0.1] max-w-full"
+                className="lately-tablist inline-flex items-center p-1 rounded-full bg-white/[0.045] border border-white/[0.1] max-w-full overflow-x-auto"
               >
                 {LATELY_SEASONS.map((s, idx) => {
                   const selected = idx === seasonIdx;
@@ -440,7 +817,7 @@ export default function About() {
                       role="tab"
                       aria-selected={selected}
                       onClick={() => selectSeason(idx)}
-                      className={`relative px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${
+                      className={`relative px-2 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 cursor-pointer ${
                         selected
                           ? "text-white"
                           : "text-zinc-400 hover:text-zinc-200"
