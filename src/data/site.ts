@@ -1,6 +1,6 @@
 export interface AppShot {
   src: string;
-  stillSrc?: string;
+  videoSrc?: string;
   label: string;
   caption: string;
 }
@@ -114,8 +114,8 @@ export const FEATURED_APPS: FeaturedApp[] = [
     tech: ["FastAPI", "Temporal", "LLM", "Next.js", "Expo"],
     shots: [
       {
-        src: "/images/apps/vpt-landing.gif",
-        stillSrc: "/images/apps/vpt-landing.webp",
+        src: "/images/apps/vpt-hero.webp",
+        videoSrc: "/videos/apps/vpt-hero.mp4",
         label: "Departures Board",
         caption: "Animated split-flap departures board cycling price drops until the Buy Now verdict",
       },
@@ -155,8 +155,8 @@ export const FEATURED_APPS: FeaturedApp[] = [
     tech: ["Next.js", "Expo", "tRPC", "Postgres", "MCP"],
     shots: [
       {
-        src: "/images/apps/showbook-landing.gif",
-        stillSrc: "/images/apps/showbook-landing.webp",
+        src: "/images/apps/showbook-hero.webp",
+        videoSrc: "/videos/apps/showbook-hero.mp4",
         label: "Front Page",
         caption: "Animated fanned tickets springing into view with setlist preview and countdown stamp",
       },
@@ -201,8 +201,8 @@ export const FEATURED_APPS: FeaturedApp[] = [
     tech: ["TypeScript", "Cloudflare", "SwiftUI", "SpriteKit"],
     shots: [
       {
-        src: "/images/apps/tiny-transit-landing.gif",
-        stillSrc: "/images/apps/tiny-transit-landing.webp",
+        src: "/images/apps/tiny-transit-hero.webp",
+        videoSrc: "/videos/apps/tiny-transit-hero.mp4",
         label: "Light Trails",
         caption: "Live moving light trails of every San Francisco train and bus streaming across the city",
       },
@@ -247,8 +247,8 @@ export const FEATURED_APPS: FeaturedApp[] = [
     tech: ["TypeScript", "Preact", "MapLibre", "Expo"],
     shots: [
       {
-        src: "/images/apps/pinpoints-start.gif",
-        stillSrc: "/images/apps/pinpoints-start.webp",
+        src: "/images/apps/pinpoints-hero.webp",
+        videoSrc: "/videos/apps/pinpoints-hero.mp4",
         label: "Night Globe",
         caption: "Spinning 3D night globe illuminating 43,000 hotels across ten loyalty programs",
       },
