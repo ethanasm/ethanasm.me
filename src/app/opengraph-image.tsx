@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
-export const alt = "Ethan Smith — Software Engineer";
+export const alt = "Ethan Smith · Software Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,43 +16,46 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          backgroundColor: "#0a0a0f",
+          backgroundColor: "#07080a",
           backgroundImage:
-            "radial-gradient(circle at 85% 15%, rgba(0, 212, 255, 0.12), transparent 45%)",
+            "radial-gradient(circle at 82% 20%, rgba(250, 204, 21, 0.14), transparent 48%)",
         }}
       >
         <div
           style={{
-            color: "#00d4ff",
-            fontSize: 32,
-            marginBottom: 24,
+            color: "#a1a8b5",
+            fontSize: 28,
+            marginBottom: 20,
+            letterSpacing: "0.02em",
           }}
         >
-          $ whoami
+          Decision Intelligence @ Workday · San Francisco
         </div>
         <div
           style={{
             color: "#ffffff",
             fontSize: 96,
             fontWeight: 800,
-            letterSpacing: "-0.02em",
+            letterSpacing: "-0.04em",
           }}
         >
           Ethan Smith
         </div>
         <div
           style={{
-            color: "#d1d5db",
-            fontSize: 38,
-            marginTop: 24,
+            color: "#d4d8e0",
+            fontSize: 34,
+            marginTop: 22,
+            maxWidth: 960,
           }}
         >
-          Full-Stack Software Engineer · AI Platform Engineering
+          Full-Stack Software Engineer building AI agents at Workday, plus four
+          side projects for travel, transit, and live shows.
         </div>
         <div
           style={{
-            color: "#6b7280",
-            fontSize: 28,
+            color: "#71717a",
+            fontSize: 26,
             marginTop: 48,
           }}
         >

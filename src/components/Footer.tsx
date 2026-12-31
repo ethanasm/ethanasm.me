@@ -1,18 +1,40 @@
 import Link from "next/link";
+import { SITE_LINKS } from "@/data/site";
 
 export default function Footer() {
   return (
-    <footer className="py-8 px-6 border-t border-border">
-      <div className="max-w-6xl mx-auto text-center space-y-3">
-        <p className="text-xs text-gray-600">
-          Built with Next.js, too much coffee, and questionable LLM-driven CSS decisions
-        </p>
-        <Link
-          href="/privacy"
-          className="inline-block text-xs text-gray-600 transition-colors hover:text-accent"
-        >
-          Privacy
-        </Link>
+    <footer className="pb-12 pt-8 px-5 sm:px-8 lg:px-10 bg-[#040507] border-t border-white/[0.08]">
+      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>Built with Next.js, Framer Motion, and too much coffee</p>
+        <div className="flex flex-wrap items-center gap-5 sm:gap-6 text-zinc-400">
+          <a
+            href={SITE_LINKS.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white transition-colors"
+          >
+            GitHub
+          </a>
+          <a
+            href={SITE_LINKS.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white transition-colors"
+          >
+            LinkedIn
+          </a>
+          <a
+            href={SITE_LINKS.garden}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white transition-colors"
+          >
+            Digital Garden
+          </a>
+          <Link href="/privacy" className="hover:text-white transition-colors">
+            Privacy
+          </Link>
+        </div>
       </div>
     </footer>
   );

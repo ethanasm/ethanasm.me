@@ -1,165 +1,156 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { CAREER_STATIONS } from "@/data/site";
 
-interface SubRole {
-  title: string;
-  description: string;
-}
-
-interface Job {
-  title: string;
-  company: string;
-  period: string;
-  active: boolean;
-  logo?: string;
-  description?: string;
-  subRoles?: SubRole[];
-}
-
-const jobs: Job[] = [
-  {
-    title: "Senior Software Development Engineer",
-    company: "Workday · Adaptive Planning → Agent Factory",
-    period: "2021 — present",
-    active: true,
-    logo: "W",
-    description:
-      "Spent my first five years in Adaptive Planning, then moved into Agent Factory, Workday's dedicated AI organization. It builds autonomous agents as new product lines of their own, rather than AI features added onto existing products.",
-    subRoles: [
-      {
-        title: "Agent Factory · Decision Intelligence",
-        description:
-          "Workday Decision Intelligence is a new product line, not an add-on to an existing product: an AI-native platform where finance teams ask questions, model scenarios, and commit decisions across governed data sources including Adaptive Planning, Prism, Snowflake, and uploaded spreadsheets. Customers buy it in its own right. I connected Adaptive Planning reports directly into the product, so users no longer export a report and re-upload it as a file to analyze it, and I contributed to the agent skills that integrate Adaptive Planning on both sides: hypercube data queries for reads, and data write-backs to planning sheets for writes. I built the agent's persistent memory in two scopes: personal memory, which the agent saves and updates through chat to apply each user's preferences in future conversations, and organization memory, where tenant admins define org-wide conventions, measures, and definitions in a Markdown editor in settings. Both can be cleared from settings and are stored encrypted at rest. I also own performance testing and end-to-end tracing across services and LangSmith.",
-      },
-      {
-        title: "Adaptive Planning · Planning Agent",
-        description:
-          "On the team that built the Planning Agent for Adaptive Planning, a LangGraph agent that shipped to GA in Mar 2026 and now has 1,300+ customer accounts with recorded usage (Aug 2026). I contributed to its data exploration, variance analysis, scenario planning, and contextual help skills (all four gated at a 95% eval pass before release), designed the MCP client-server architecture with progressive tool disclosure and subagents to cut context bloat, and built the elicitation framework that rendered planning widgets inline within chat.",
-      },
-      {
-        title: "Adaptive Planning · Full-Stack Engineering",
-        description:
-          "Built a portable report viewer that ships as a widget across multiple applications, with 544 instances and 12,760+ reports added in its first three months. Also replaced a manual report workflow with a cron-based scheduler for snapshot generation and notifications, used across 6,500+ enterprise customers, and migrated legacy Tapestry/JS pages to React with REST API backends.",
-      },
-    ],
-  },
-  {
-    title: "Software Engineering Intern",
-    company: "Xactly",
-    period: "2020",
-    active: false,
-    logo: "X",
-    description:
-      "Automated SOC 2 audit evidence collection across Jira, Azure DevOps, Workday, and Salesforce.",
-  },
-  {
-    title: "Product Marketing Intern",
-    company: "Teradata",
-    period: "2019",
-    active: false,
-    logo: "TD",
-    description:
-      "Product marketing for enterprise data analytics and cloud data warehousing.",
-  },
-  {
-    title: "Data Engineering Intern",
-    company: "Warner Bros. Digital Networks",
-    period: "2018",
-    active: false,
-    logo: "WB",
-    description:
-      "Data engineering for Warner Bros.' direct-to-consumer digital platforms.",
-  },
-];
+const easeExpo = [0.16, 1, 0.3, 1] as const;
+const BEAM_PCTS = [0, 28, 56, 84];
 
 export default function Experience() {
+  const [activeIdx, setActiveIdx] = useState(CAREER_STATIONS.length - 1);
+  const station = CAREER_STATIONS[activeIdx];
+
   return (
-    <section id="experience" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section
+      id="work"
+      className="relative scroll-mt-20 py-20 sm:py-28 border-t border-white/[0.06]"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, ease: easeExpo }}
+          className="mb-10 sm:mb-12"
         >
-          <p className="font-mono text-accent text-sm mb-10">{"// experience"}</p>
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-zinc-400 mb-3">
+            Career Track
+          </p>
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.035em] text-white">
+            Five years at Workday.
+          </h2>
+        </motion.div>
 
-          <div className="space-y-0">
-            {jobs.map((job, i) => (
-              <div
-                key={i}
-                className={`relative pl-6 pb-8 border-l-2 ${
-                  job.active ? "border-accent/40" : "border-border"
-                }`}
-              >
-                {/* Timeline dot */}
-                <div
-                  className={`absolute -left-[5px] top-1.5 w-2 h-2 rounded-full ${
-                    job.active ? "bg-accent" : "bg-gray-600"
-                  }`}
-                />
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, delay: 0.08, ease: easeExpo }}
+          className="rounded-3xl bg-white/[0.025] border border-white/[0.08] p-5 sm:p-8 lg:p-9"
+        >
+          {/* Illuminated Transit Line */}
+          <div className="relative pt-1 pb-7 sm:pb-8">
+            {/* Base horizontal rail on tablet/desktop */}
+            <div className="hidden sm:block absolute left-[8%] right-[8%] top-[18px] h-[2px] bg-white/[0.12] rounded-full" />
+            {/* Animated lit beam */}
+            <motion.div
+              aria-hidden="true"
+              className="hidden sm:block absolute left-[8%] top-[18px] h-[2px] rounded-full bg-gradient-to-r from-white/40 via-white to-white shadow-[0_0_16px_rgba(255,255,255,0.65)]"
+              animate={{ width: `${BEAM_PCTS[activeIdx]}%` }}
+              transition={{ duration: 0.55, ease: easeExpo }}
+            />
 
-                <div className="flex items-start gap-4">
-                  {/* Company logo */}
-                  {job.logo && (
-                    <div
-                      className={`flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center font-bold text-sm ${
-                        job.active
-                          ? "bg-accent/10 text-accent border border-accent/20"
-                          : "bg-surface text-gray-500 border border-border"
-                      }`}
-                    >
-                      {job.logo}
+            <div
+              role="tablist"
+              aria-label="Career stations"
+              className="relative grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"
+            >
+              {CAREER_STATIONS.map((st, idx) => {
+                const active = idx === activeIdx;
+                const passed = idx <= activeIdx;
+                return (
+                  <button
+                    key={st.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveIdx(idx)}
+                    className={`group text-left sm:text-center flex flex-col sm:items-center gap-1.5 sm:gap-2 p-3 sm:p-0 rounded-2xl sm:rounded-none border sm:border-0 transition-colors cursor-pointer ${
+                      active
+                        ? "bg-white/[0.06] sm:bg-transparent border-white/[0.16]"
+                        : "bg-white/[0.02] sm:bg-transparent border-white/[0.06] hover:bg-white/[0.04] sm:hover:bg-transparent"
+                    }`}
+                  >
+                    <div className="relative flex items-center justify-center w-6 h-6">
+                      <span
+                        className={`relative z-10 w-3.5 h-3.5 rounded-full transition-all duration-300 ${
+                          active
+                            ? "bg-white scale-110 shadow-[0_0_20px_rgba(255,255,255,0.9)] station-pulse"
+                            : passed
+                            ? "bg-zinc-200 group-hover:scale-110"
+                            : "bg-[#191d26] border-2 border-zinc-600 group-hover:border-zinc-300"
+                        }`}
+                      />
                     </div>
-                  )}
-
-                  <div className="flex-1">
-                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                      <h3
-                        className={`font-semibold ${
-                          job.active ? "text-white text-lg" : "text-gray-400"
+                    <div className="sm:mt-1">
+                      <p
+                        className={`tabular-nums text-[11px] ${
+                          active ? "text-white" : "text-zinc-500"
                         }`}
                       >
-                        {job.title}
-                      </h3>
-                  <span className="font-mono text-xs text-gray-600 flex-shrink-0">
-                    {job.period}
-                  </span>
-                </div>
-
-                <p
-                  className={`text-sm mt-1 ${
-                    job.active ? "text-accent" : "text-gray-600"
-                  }`}
-                >
-                  {job.company}
-                </p>
-
-                    {job.description && (
-                      <p className="text-sm text-gray-500 mt-2 leading-relaxed">
-                        {job.description}
+                        {st.year}
                       </p>
-                    )}
+                      <p
+                        className={`text-sm font-semibold mt-0.5 transition-colors ${
+                          active
+                            ? "text-white"
+                            : "text-zinc-400 group-hover:text-zinc-200"
+                        }`}
+                      >
+                        {st.short}
+                      </p>
+                      <p className="text-xs text-zinc-500 mt-0.5">{st.sub}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-                    {job.subRoles && (
-                      <div className="mt-4 pl-4 border-l border-border space-y-3">
-                        {job.subRoles.map((role, j) => (
-                          <div key={j}>
-                            <p className="text-sm font-medium text-gray-300">
-                              {role.title}
-                            </p>
-                            <p className="text-sm text-gray-500 mt-1 leading-relaxed">
-                              {role.description}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+          {/* Active Station Detail Panel */}
+          <div className="pt-6 border-t border-white/[0.08]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={station.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: easeExpo }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start"
+              >
+                <div className="lg:col-span-5 space-y-3">
+                  <span className="inline-block px-3 py-1 rounded-full bg-white/[0.07] border border-white/[0.12] text-xs font-medium text-zinc-200">
+                    {station.badge}
+                  </span>
+                  <h3 className="text-2xl font-bold tracking-[-0.025em] text-white">
+                    {station.title}
+                  </h3>
+                  <p className="tabular-nums text-xs text-zinc-400">
+                    {station.org} · {station.year}
+                  </p>
+                  <p className="text-sm text-zinc-300 leading-relaxed pt-1">
+                    {station.summary}
+                  </p>
                 </div>
-              </div>
-            ))}
+
+                <div className="lg:col-span-7 space-y-3">
+                  {station.items.map((item) => (
+                    <div
+                      key={item.lead}
+                      className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.07]"
+                    >
+                      <p className="text-sm font-semibold text-white">
+                        {item.lead}
+                      </p>
+                      <p className="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">
+                        {item.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </motion.div>
       </div>
