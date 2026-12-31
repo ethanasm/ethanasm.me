@@ -41,8 +41,12 @@ export interface OpenSourceLib {
   tech: string[];
 }
 
-export type PlayingGraphicKind = "gta6" | "civ7" | "factorio";
-export type ReadingGraphicKind = "empire_ai" | "got" | "evelyn";
+export type PlayingGraphicKind = "gta6" | "civ7" | "timberborn" | "factorio";
+export type ReadingGraphicKind =
+  | "empire_ai"
+  | "got"
+  | "sunrise_reaping"
+  | "evelyn";
 
 export interface LatelySeason {
   id: string;
@@ -400,8 +404,8 @@ export const LATELY_SEASONS: LatelySeason[] = [
     },
   },
   {
-    id: "summer-2026",
-    label: "Summer 2026",
+    id: "fall-2026",
+    label: "Fall 2026",
     current: false,
     listening: {
       title: "Reality Awaits",
@@ -430,6 +434,39 @@ export const LATELY_SEASONS: LatelySeason[] = [
       dot: "#fbbf24",
       textClass: "text-amber-300",
       graphic: "got",
+    },
+  },
+  {
+    id: "summer-2026",
+    label: "Summer 2026",
+    current: false,
+    listening: {
+      title: "Getting Killed",
+      subtitle: "Geese",
+      coverSrc: "/images/albums/geese-getting-killed.jpg",
+      glow: "rgba(56, 189, 248, 0.24)",
+      dot: "#38bdf8",
+      textClass: "text-sky-300",
+      labelColor: "#0284c7",
+      eqColor: "#38bdf8",
+    },
+    playing: {
+      title: "Timberborn",
+      subtitle: "Lumberpunk city-builder",
+      tag: "City Builder",
+      glow: "rgba(16, 185, 129, 0.24)",
+      dot: "#34d399",
+      textClass: "text-emerald-300",
+      graphic: "timberborn",
+    },
+    reading: {
+      title: "Sunrise on the Reaping",
+      subtitle: "Suzanne Collins",
+      tag: "Dystopian · Fiction",
+      glow: "rgba(168, 85, 247, 0.24)",
+      dot: "#c084fc",
+      textClass: "text-purple-300",
+      graphic: "sunrise_reaping",
     },
   },
   {
