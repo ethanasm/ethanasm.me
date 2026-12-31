@@ -2,27 +2,30 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy — Ethan Smith",
-  description: "Privacy information for ethanasm.me, with links to the privacy policies of the apps it runs.",
+  title: "Privacy · Ethan Smith",
+  description:
+    "Privacy information for ethanasm.me, with links to the privacy policies of the apps it runs.",
 };
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen px-6 py-20">
+    <main className="min-h-screen px-6 py-20 bg-[#07080a] text-[#f5f7fa]">
       <article className="mx-auto max-w-2xl">
         <Link
           href="/"
-          className="font-mono text-sm text-accent transition-opacity hover:opacity-80"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
         >
           ← ethanasm.me
         </Link>
 
-        <h1 className="mt-10 text-4xl font-bold tracking-tight">Privacy</h1>
-        <p className="mt-3 font-mono text-xs text-gray-600">
+        <h1 className="mt-10 text-4xl font-bold tracking-tight text-white">
+          Privacy
+        </h1>
+        <p className="mt-3 text-xs tabular-nums text-zinc-500">
           Last updated December 12, 2026
         </p>
 
-        <div className="mt-10 space-y-8 leading-relaxed text-gray-400">
+        <div className="mt-10 space-y-8 leading-relaxed text-zinc-400">
           <section>
             <h2 className="text-lg font-semibold text-white">Apps</h2>
             <p className="mt-3">
@@ -30,11 +33,11 @@ export default function PrivacyPage() {
               are separate apps, each with its own privacy policy describing what
               it collects when you sign in and use it:
             </p>
-            <ul className="mt-3 list-disc space-y-1 pl-5">
+            <ul className="mt-3 list-disc space-y-1.5 pl-5">
               <li>
                 <a
                   href="https://showbook.ethanasm.me/privacy"
-                  className="text-accent transition-opacity hover:opacity-80"
+                  className="text-zinc-200 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
                 >
                   Showbook privacy policy
                 </a>
@@ -42,7 +45,7 @@ export default function PrivacyPage() {
               <li>
                 <a
                   href="https://vacation-price-tracker.ethanasm.me/privacy"
-                  className="text-accent transition-opacity hover:opacity-80"
+                  className="text-zinc-200 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
                 >
                   Vacation Price Tracker privacy policy
                 </a>
@@ -51,7 +54,7 @@ export default function PrivacyPage() {
             <p className="mt-3">
               Both apps use the same Google sign-in, shown as
               &ldquo;ethanasm.me&rdquo; on Google&apos;s consent screen. Google
-              shares your name, email address and profile picture with the app
+              shares your name, email address, and profile picture with the app
               you are signing in to. The two apps keep separate accounts, and
               signing in to one gives it no access to your data in the other.
             </p>
@@ -95,7 +98,9 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-white">Service providers</h2>
+            <h2 className="text-lg font-semibold text-white">
+              Service providers
+            </h2>
             <p className="mt-3">
               Cloudflare processes network requests and derives approximate
               location information. Axiom stores the minimized analytics events.
@@ -112,7 +117,7 @@ export default function PrivacyPage() {
               contact{" "}
               <a
                 href="mailto:ethan7ce@gmail.com"
-                className="text-accent transition-opacity hover:opacity-80"
+                className="text-zinc-200 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
               >
                 ethan7ce@gmail.com
               </a>

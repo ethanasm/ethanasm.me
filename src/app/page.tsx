@@ -1,9 +1,10 @@
 import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
+import AppsShowcase from "@/components/AppsShowcase";
 import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
+import OpenSource from "@/components/OpenSource";
+import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -39,13 +40,15 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
+      <div className="grain-overlay" aria-hidden="true" />
       <ScrollProgress />
       <Navbar />
       <main>
         <Hero />
-        <About />
+        <AppsShowcase />
         <Experience />
-        <Projects />
+        <OpenSource />
+        <About />
         <Contact />
       </main>
       <Footer />
