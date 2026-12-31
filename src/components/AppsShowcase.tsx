@@ -1,15 +1,102 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Magnetic from "./Magnetic";
 import { FEATURED_APPS } from "@/data/site";
 
 const easeExpo = [0.16, 1, 0.3, 1] as const;
+const emptySubscribe = () => () => {};
+
+function HeroVideo({
+  src,
+  poster,
+  className,
+}: {
+  src: string;
+  poster: string;
+  className: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = true;
+    el.defaultMuted = true;
+    el.playsInline = true;
+
+    const syncPlaying = () => {
+      if (!el.paused && el.readyState >= 2) {
+        setPlaying(true);
+      }
+    };
+
+    const attemptPlay = () => {
+      const promise = el.play();
+      if (promise && typeof promise.then === "function") {
+        promise.then(syncPlaying).catch(() => {});
+      } else {
+        syncPlaying();
+      }
+    };
+
+    syncPlaying();
+    attemptPlay();
+
+    const onVisibilityChange = () => {
+      if (!document.hidden && el.paused) attemptPlay();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      poster={poster}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="auto"
+      disablePictureInPicture
+      disableRemotePlayback
+      aria-hidden="true"
+      onPlaying={() => setPlaying(true)}
+      onTimeUpdate={() => {
+        if (!playing) setPlaying(true);
+      }}
+      onLoadedData={() => {
+        const el = videoRef.current;
+        if (!el) return;
+        if (!el.paused) {
+          setPlaying(true);
+        } else {
+          el.muted = true;
+          el.play().catch(() => {});
+        }
+      }}
+      className={`${className} transition-opacity duration-200 ${
+        playing ? "opacity-100" : "opacity-0"
+      }`}
+    />
+  );
+}
 
 export default function AppsShowcase() {
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const prefersReducedMotion = useReducedMotion();
+  const canAnimateVideo = isClient && prefersReducedMotion === false;
   const [activeIdx, setActiveIdx] = useState(0);
   const [shotByApp, setShotByApp] = useState<Record<string, number>>({});
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -244,7 +331,7 @@ export default function AppsShowcase() {
               {/* Screenshot Container */}
               <div className="relative w-full aspect-[16/10] bg-[#06070a] overflow-hidden">
                 <Image
-                  src={shot.stillSrc ?? shot.src}
+                  src={shot.src}
                   alt={`${app.name}: ${shot.label}`}
                   fill
                   sizes="(max-width: 768px) 88vw, 740px"
@@ -252,18 +339,12 @@ export default function AppsShowcase() {
                   loading="eager"
                   priority
                 />
-                {isCenter && !lightboxOpen && !prefersReducedMotion && shot.stillSrc && (
-                  <Image
-                    key={`${app.id}-${shot.src}`}
-                    src={shot.src}
-                    alt=""
-                    aria-hidden="true"
-                    fill
-                    unoptimized
-                    sizes="(max-width: 768px) 88vw, 740px"
-                    className="object-cover object-top"
-                    loading="eager"
-                    priority
+                {isCenter && !lightboxOpen && canAnimateVideo && shot.videoSrc && (
+                  <HeroVideo
+                    key={`${app.id}-${shot.videoSrc}`}
+                    src={shot.videoSrc}
+                    poster={shot.src}
+                    className="absolute inset-0 w-full h-full object-cover object-top pointer-events-none"
                   />
                 )}
                 {isCenter && (
@@ -503,7 +584,7 @@ export default function AppsShowcase() {
               <div className="bg-[#050608] p-3 sm:p-5 flex items-center justify-center">
                 <div className="relative w-full aspect-[16/10] max-h-[74vh]">
                   <Image
-                    src={activeShot.stillSrc ?? activeShot.src}
+                    src={activeShot.src}
                     alt={`${activeApp.name}: ${activeShot.label}`}
                     fill
                     sizes="95vw"
@@ -511,18 +592,12 @@ export default function AppsShowcase() {
                     loading="eager"
                     priority
                   />
-                  {!prefersReducedMotion && activeShot.stillSrc && (
-                    <Image
-                      key={`lightbox-${activeApp.id}-${activeShot.src}`}
-                      src={activeShot.src}
-                      alt=""
-                      aria-hidden="true"
-                      fill
-                      unoptimized
-                      sizes="95vw"
-                      className="object-contain rounded-xl"
-                      loading="eager"
-                      priority
+                  {canAnimateVideo && activeShot.videoSrc && (
+                    <HeroVideo
+                      key={`lightbox-${activeApp.id}-${activeShot.videoSrc}`}
+                      src={activeShot.videoSrc}
+                      poster={activeShot.src}
+                      className="absolute inset-0 w-full h-full object-contain rounded-xl pointer-events-none"
                     />
                   )}
                 </div>
