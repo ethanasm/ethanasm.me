@@ -1,5 +1,6 @@
 export interface AppShot {
   src: string;
+  stillSrc?: string;
   label: string;
   caption: string;
 }
@@ -113,14 +114,25 @@ export const FEATURED_APPS: FeaturedApp[] = [
     tech: ["FastAPI", "Temporal", "LLM", "Next.js", "Expo"],
     shots: [
       {
-        src: "/images/apps/vpt-detail.webp",
-        label: "Trip Verdict",
-        caption: "Lisbon and Porto detail with Buy Now verdict and price history chart",
+        src: "/images/apps/vpt-landing.gif",
+        stillSrc: "/images/apps/vpt-landing.webp",
+        label: "Departures Board",
+        caption: "Animated split-flap departures board cycling price drops until the Buy Now verdict",
       },
       {
-        src: "/images/apps/vpt-trips.webp",
-        label: "Trips Board",
-        caption: "All tracked trips at a glance with sparklines and budget alerts",
+        src: "/images/apps/vpt-detail.webp",
+        label: "Trip Verdict",
+        caption: "Lisbon and Porto detail with Buy Now verdict, picked flights, and price history",
+      },
+      {
+        src: "/images/apps/vpt-chat.webp",
+        label: "AI Assistant",
+        caption: "Tracked trips board with sparklines alongside the built-in AI trip assistant",
+      },
+      {
+        src: "/images/apps/vpt-hotels.webp",
+        label: "Hotel Picker",
+        caption: "Light-mode Maui trip comparing hotel candidates against your budget alert",
       },
     ],
   },
@@ -143,19 +155,30 @@ export const FEATURED_APPS: FeaturedApp[] = [
     tech: ["Next.js", "Expo", "tRPC", "Postgres", "MCP"],
     shots: [
       {
+        src: "/images/apps/showbook-landing.gif",
+        stillSrc: "/images/apps/showbook-landing.webp",
+        label: "Front Page",
+        caption: "Animated fanned tickets springing into view with setlist preview and countdown stamp",
+      },
+      {
         src: "/images/apps/showbook-home.webp",
         label: "Ticket Home",
-        caption: "Next Up ticket stub and upcoming or recent show logbook",
+        caption: "Next Up ticket stub countdown and upcoming show logbook in dark mode",
       },
       {
         src: "/images/apps/showbook-setlist.webp",
         label: "Setlist Predictor",
-        caption: "Predicted concert setlist with confidence score and playlist builder",
+        caption: "Predicted concert setlist with confidence score and one-tap Apple Music playlist",
+      },
+      {
+        src: "/images/apps/showbook-map.webp",
+        label: "Venue Map",
+        caption: "Interactive dark map of venues you have visited, color-coded by show type",
       },
       {
         src: "/images/apps/showbook-stats.webp",
         label: "Show Stats",
-        caption: "Yearly show cadence, spend, top venues, and most-seen artists",
+        caption: "Yearly show cadence, total spend, top venues, and most-seen artists",
       },
     ],
   },
@@ -178,14 +201,30 @@ export const FEATURED_APPS: FeaturedApp[] = [
     tech: ["TypeScript", "Cloudflare", "SwiftUI", "SpriteKit"],
     shots: [
       {
-        src: "/images/apps/tiny-transit-sf.webp",
-        label: "All SF Map",
-        caption: "Whole-city illustrated map with live Muni, BART, and Caltrain lines",
+        src: "/images/apps/tiny-transit-landing.gif",
+        stillSrc: "/images/apps/tiny-transit-landing.webp",
+        label: "Light Trails",
+        caption: "Live moving light trails of every San Francisco train and bus streaming across the city",
       },
       {
         src: "/images/apps/tiny-transit-market.webp",
-        label: "Market Street",
-        caption: "Embarcadero and Market Street up close with live underground departures",
+        label: "Market Night",
+        caption: "Night-mode Embarcadero and Market Street with 3D buildings and underground departures",
+      },
+      {
+        src: "/images/apps/tiny-transit-trip.webp",
+        label: "Trip Planner",
+        caption: "Compare live rail trips with walk times and route previews from one floating sheet",
+      },
+      {
+        src: "/images/apps/tiny-transit-sf.webp",
+        label: "All SF Map",
+        caption: "Whole-city illustrated San Francisco map with redrawn Muni, BART, and Caltrain markers",
+      },
+      {
+        src: "/images/apps/tiny-transit-ios.webp",
+        label: "iPhone App",
+        caption: "Native SwiftUI trip choices, dark live countdown, and iOS Lock Screen Live Activity",
       },
     ],
   },
@@ -208,19 +247,30 @@ export const FEATURED_APPS: FeaturedApp[] = [
     tech: ["TypeScript", "Preact", "MapLibre", "Expo"],
     shots: [
       {
-        src: "/images/apps/pinpoints-start.webp",
+        src: "/images/apps/pinpoints-start.gif",
+        stillSrc: "/images/apps/pinpoints-start.webp",
         label: "Night Globe",
-        caption: "Loyalty hotels illuminated across the night globe",
+        caption: "Spinning 3D night globe illuminating 43,000 hotels across ten loyalty programs",
       },
       {
         src: "/images/apps/pinpoints-flights.webp",
-        label: "Flight Routes",
-        caption: "106 nonstop United destinations from SFO with weekly frequencies",
+        label: "Flights & Rail",
+        caption: "Nonstop routes from SFO to Chicago with weekly frequencies, Amtrak options, and nearby hotels",
+      },
+      {
+        src: "/images/apps/pinpoints-trains.webp",
+        label: "Train Network",
+        caption: "45 Amtrak routes drawn along real North American railways in the redesigned single-panel UI",
+      },
+      {
+        src: "/images/apps/pinpoints-paris-trains.webp",
+        label: "Rail vs. Flight",
+        caption: "Paris to Lyon high-speed rail comparison across TGV INOUI, Frecciarossa, and nonstop flights",
       },
       {
         src: "/images/apps/pinpoints-hotels.webp",
         label: "Hotels Map",
-        caption: "Loyalty hotels in Tuscany filtered by chain",
+        caption: "Loyalty hotels in Tuscany across eight programs with multi-chain cluster pins",
       },
     ],
   },

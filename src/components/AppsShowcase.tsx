@@ -1,14 +1,15 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Magnetic from "./Magnetic";
-import { FEATURED_APPS } from "@/data/site";
+import { FEATURED_APPS, type AppShot } from "@/data/site";
 
 const easeExpo = [0.16, 1, 0.3, 1] as const;
 
 export default function AppsShowcase() {
+  const prefersReducedMotion = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState(0);
   const [shotByApp, setShotByApp] = useState<Record<string, number>>({});
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -16,6 +17,9 @@ export default function AppsShowcase() {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, mx: 50, my: 50, hovering: false });
   const dragStartX = useRef<number | null>(null);
   const centerCardRef = useRef<HTMLDivElement>(null);
+
+  const shotSrc = (shot: AppShot) =>
+    prefersReducedMotion && shot.stillSrc ? shot.stillSrc : shot.src;
 
   const activeApp = FEATURED_APPS[activeIdx];
   const activeShotIdx = shotByApp[activeApp.id] ?? 0;
@@ -40,18 +44,34 @@ export default function AppsShowcase() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && lightboxOpen) {
-        setLightboxOpen(false);
+      if (lightboxOpen) {
+        if (e.key === "Escape") {
+          setLightboxOpen(false);
+          return;
+        }
+        if (e.key === "ArrowRight") {
+          setShotByApp((prev) => ({
+            ...prev,
+            [activeApp.id]:
+              ((prev[activeApp.id] ?? 0) + 1) % activeApp.shots.length,
+          }));
+        }
+        if (e.key === "ArrowLeft") {
+          setShotByApp((prev) => ({
+            ...prev,
+            [activeApp.id]:
+              ((prev[activeApp.id] ?? 0) - 1 + activeApp.shots.length) %
+              activeApp.shots.length,
+          }));
+        }
         return;
       }
-      if (!lightboxOpen) {
-        if (e.key === "ArrowRight") stepApp(1);
-        if (e.key === "ArrowLeft") stepApp(-1);
-      }
+      if (e.key === "ArrowRight") stepApp(1);
+      if (e.key === "ArrowLeft") stepApp(-1);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxOpen, stepApp]);
+  }, [lightboxOpen, stepApp, activeApp]);
 
   const spreadX =
     viewportWidth < 640 ? 150 : viewportWidth < 1024 ? 255 : 345;
@@ -135,7 +155,7 @@ export default function AppsShowcase() {
 
       {/* 3D Perspective Cover-Flow Viewport */}
       <div
-        className="coverflow-viewport relative z-10 w-full max-w-[1440px] mx-auto h-[265px] sm:h-[385px] lg:h-[500px]"
+        className="coverflow-viewport relative z-10 w-full max-w-[1440px] mx-auto h-[285px] sm:h-[465px] lg:h-[560px]"
         onPointerDown={(e) => {
           if ((e.target as HTMLElement).closest("button")) return;
           dragStartX.current = e.clientX;
@@ -185,7 +205,7 @@ export default function AppsShowcase() {
               }}
               onMouseMove={isCenter ? handleCardMouseMove : undefined}
               onMouseLeave={isCenter ? handleCardMouseLeave : undefined}
-              className={`cf-card w-[min(740px,88vw)] sm:w-[min(640px,80vw)] lg:w-[min(740px,76vw)] aspect-[16/10] rounded-2xl sm:rounded-[18px] overflow-hidden bg-[#0d1016] border border-white/[0.14] ${
+              className={`cf-card w-[min(740px,88vw)] sm:w-[min(640px,80vw)] lg:w-[min(740px,76vw)] rounded-2xl sm:rounded-[18px] overflow-hidden bg-[#0d1016] border border-white/[0.14] ${
                 isCenter ? "is-center cursor-default" : "cursor-pointer"
               }`}
               style={{
@@ -225,9 +245,9 @@ export default function AppsShowcase() {
               </div>
 
               {/* Screenshot Container */}
-              <div className="relative w-full h-[calc(100%-36px)] sm:h-[calc(100%-40px)] bg-[#06070a] overflow-hidden">
+              <div className="relative w-full aspect-[16/10] bg-[#06070a] overflow-hidden">
                 <Image
-                  src={shot.src}
+                  src={shotSrc(shot)}
                   alt={`${app.name}: ${shot.label}`}
                   fill
                   sizes="(max-width: 768px) 88vw, 740px"
@@ -443,7 +463,7 @@ export default function AppsShowcase() {
                     {activeShot.caption} · {activeApp.domain}
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                   {activeApp.shots.map((s, si) => (
                     <button
                       key={s.label}
@@ -471,7 +491,7 @@ export default function AppsShowcase() {
               <div className="bg-[#050608] p-3 sm:p-5 flex items-center justify-center">
                 <div className="relative w-full aspect-[16/10] max-h-[74vh]">
                   <Image
-                    src={activeShot.src}
+                    src={shotSrc(activeShot)}
                     alt={`${activeApp.name}: ${activeShot.label}`}
                     fill
                     sizes="95vw"
