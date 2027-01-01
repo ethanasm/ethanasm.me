@@ -104,17 +104,7 @@ export default function Hero() {
         />
 
         <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 w-full">
-          <div className="relative max-w-2xl lg:max-w-[465px] xl:max-w-[500px]">
-            {/* Localized soft dark aura on desktop so white text stays high-contrast even on ultrawide screens */}
-            <div
-              aria-hidden="true"
-              className="hidden lg:block absolute -inset-x-16 -inset-y-14 -z-10 pointer-events-none rounded-full"
-              style={{
-                background:
-                  "radial-gradient(ellipse at 42% 50%, rgba(7,8,10,0.92) 0%, rgba(7,8,10,0.65) 55%, transparent 80%)",
-              }}
-            />
-
+          <div className="max-w-2xl lg:max-w-[465px] xl:max-w-[500px]">
             {/* Status Chip */}
             <motion.div
               initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
